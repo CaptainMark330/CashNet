@@ -1,0 +1,223 @@
+@page
+@model TransferModel
+@{
+    ViewData["Title"] = "Transfer Money - CashNet";
+}
+
+<style>
+    .transfer-container {
+        min-height: 100vh;
+        background-color: #f9fafb;
+    }
+
+    .transfer-header {
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .transfer-header a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .transfer-header a:hover {
+        color: #3b82f6;
+    }
+
+    .transfer-content {
+        padding: 3rem 2rem;
+    }
+
+    .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-body h2 {
+        color: #1f2937;
+        font-weight: 700;
+    }
+
+    .form-label {
+        color: #374151;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        padding: 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .current-balance {
+        background-color: #f0f9ff;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid #bfdbfe;
+        margin-bottom: 1.5rem;
+    }
+
+    .current-balance p {
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .current-balance h5 {
+        color: #2563eb;
+        font-weight: 700;
+        margin-bottom: 0;
+        font-size: 1.5rem;
+    }
+
+    .input-group-lg .form-control {
+        padding: 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    .input-group-lg .input-group-text {
+        background-color: #f0f9ff;
+        border: 1px solid #bfdbfe;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+    .btn-transfer {
+        background: #8b5cf6;
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-transfer:hover {
+        background: #7c3aed;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-cancel {
+        background: #6b7280;
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+        background: #4b5563;
+    }
+
+    .transfer-info {
+        background-color: #f3e8ff;
+        border-left: 4px solid #8b5cf6;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        margin-bottom: 1.5rem;
+        color: #6b21a8;
+        font-size: 0.875rem;
+    }
+
+    .transfer-info p {
+        margin-bottom: 0.25rem;
+    }
+</style>
+
+<div class="transfer-container">
+    <div class="transfer-header py-3">
+        <div class="container">
+            <a href="/Dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="transfer-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h2 class="text-center mb-4">💸 Transfer Money</h2>
+
+                            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                            {
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong>❌ Error</strong>
+                                    <p class="mb-0">@Model.ErrorMessage</p>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                            {
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>✅ Transfer Successful</strong>
+                                    <p class="mb-2">@Model.SuccessMessage</p>
+                                    <hr class="my-2">
+                                    <p class="small mb-0">Your New Balance: <strong>@Model.NewBalance.ToString("C2")</strong></p>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            }
+
+                            <div class="transfer-info">
+                                <p><strong>💡 Note:</strong> Transfer funds to other account holders instantly</p>
+                                <p class="mb-0"><strong>🔒 Safe:</strong> Both accounts must exist and have sufficient balance</p>
+                            </div>
+
+                            <form method="post">
+                                <div class="mb-3">
+                                    <label for="recipientAccount" class="form-label">Recipient Account Number</label>
+                                    <input type="text" 
+                                           class="form-control form-control-lg" 
+                                           id="recipientAccount" 
+                                           name="recipientAccount" 
+                                           placeholder="Enter recipient account"
+                                           required
+                                           asp-for="RecipientAccount">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="amount" class="form-label">Transfer Amount</label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" 
+                                               class="form-control" 
+                                               id="amount" 
+                                               name="amount" 
+                                               placeholder="0.00"
+                                               step="0.01"
+                                               min="0.01"
+                                               required
+                                               asp-for="Amount">
+                                    </div>
+                                </div>
+
+                                <div class="current-balance">
+                                    <p>Your Current Balance</p>
+                                    <h5>@Model.CurrentBalance.ToString("C2")</h5>
+                                </div>
+
+                                <button type="submit" class="btn btn-transfer btn-lg w-100 mb-2">
+                                    ✅ Confirm Transfer
+                                </button>
+                                <a href="/Dashboard" class="btn btn-cancel btn-lg w-100">
+                                    ✕ Cancel
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,186 @@
+@page
+@model DepositModel
+@{
+    ViewData["Title"] = "Deposit Money - CashNet";
+}
+
+<style>
+    .atm-container {
+        min-height: 100vh;
+        background-color: #f9fafb;
+    }
+
+    .atm-header {
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .atm-header a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .atm-header a:hover {
+        color: #3b82f6;
+    }
+
+    .atm-content {
+        padding: 3rem 2rem;
+    }
+
+    .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-body h2 {
+        color: #1f2937;
+        font-weight: 700;
+    }
+
+    .form-label {
+        color: #374151;
+        font-weight: 600;
+    }
+
+    .input-group-lg .form-control {
+        border: 1px solid #e5e7eb;
+        padding: 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    .input-group-lg .input-group-text {
+        background-color: #f0f9ff;
+        border: 1px solid #bfdbfe;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .current-balance {
+        background-color: #f0f9ff;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid #bfdbfe;
+        margin-bottom: 1.5rem;
+    }
+
+    .current-balance p {
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .current-balance h5 {
+        color: #2563eb;
+        font-weight: 700;
+        margin-bottom: 0;
+        font-size: 1.5rem;
+    }
+
+    .btn-deposit {
+        background: #10b981;
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-deposit:hover {
+        background: #059669;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-cancel {
+        background: #6b7280;
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+        background: #4b5563;
+    }
+</style>
+
+<div class="atm-container">
+    <div class="atm-header py-3">
+        <div class="container">
+            <a href="/Dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="atm-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h2 class="text-center mb-4">➕ Deposit Money</h2>
+
+                            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                            {
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong>❌ Error</strong>
+                                    <p class="mb-0">@Model.ErrorMessage</p>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                            {
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>✅ Success</strong>
+                                    <p class="mb-2">@Model.SuccessMessage</p>
+                                    <hr class="my-2">
+                                    <p class="small mb-0">New Balance: <strong>@Model.NewBalance.ToString("C2")</strong></p>
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            }
+
+                            <form method="post">
+                                <div class="mb-3">
+                                    <label for="amount" class="form-label">Deposit Amount</label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" 
+                                               class="form-control" 
+                                               id="amount" 
+                                               name="amount" 
+                                               placeholder="0.00"
+                                               step="0.01"
+                                               min="0.01"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="current-balance">
+                                    <p>Current Balance</p>
+                                    <h5>@Model.CurrentBalance.ToString("C2")</h5>
+                                </div>
+
+                                <button type="submit" class="btn btn-deposit btn-lg w-100 mb-2">
+                                    ✅ Confirm Deposit
+                                </button>
+                                <a href="/Dashboard" class="btn btn-cancel btn-lg w-100">
+                                    ✕ Cancel
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,216 @@
+@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard - CashNet";
+}
+
+<style>
+    .dashboard-container {
+        min-height: 100vh;
+        background-color: #f9fafb;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+        color: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-header h1 {
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.95rem;
+    }
+
+    .balance-card {
+        background: white;
+        border: 2px solid #2563eb;
+        border-radius: 0.5rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .balance-card h5 {
+        color: #6b7280;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+    }
+
+    .balance-card .amount {
+        color: #2563eb;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .menu-item {
+        display: block;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 0.5rem;
+        border: 1px solid #e5e7eb;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .menu-item:hover {
+        box-shadow: 0 10px 15px rgba(37, 99, 235, 0.2);
+        border-color: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .menu-item.logout:hover {
+        border-color: #ef4444;
+        box-shadow: 0 10px 15px rgba(239, 68, 68, 0.2);
+    }
+
+    .menu-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .menu-item h5 {
+        color: #1f2937;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .menu-item p {
+        color: #6b7280;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .account-info {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .account-info h6 {
+        color: #1f2937;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 1rem;
+    }
+
+    .account-info p {
+        color: #374151;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .account-info code {
+        background-color: #f0f9ff;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        color: #2563eb;
+        font-weight: 600;
+        border: 1px solid #bfdbfe;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-header py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1>💳 CashNet Dashboard</h1>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">Welcome, <strong>@Model.UserName</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <!-- Balance Card -->
+                    <div class="balance-card">
+                        <h5>Current Balance</h5>
+                        <div class="amount">@Model.CurrentBalance.ToString("C2")</div>
+                    </div>
+
+                    <!-- Menu Grid -->
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-4">
+                            <a href="/Balance" class="menu-item">
+                                <div class="menu-icon">💰</div>
+                                <h5>Check Balance</h5>
+                                <p>View detailed balance info</p>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <a href="/Deposit" class="menu-item">
+                                <div class="menu-icon">➕</div>
+                                <h5>Deposit Money</h5>
+                                <p>Add funds to your account</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-4">
+                            <a href="/Withdraw" class="menu-item">
+                                <div class="menu-icon">➖</div>
+                                <h5>Withdraw Money</h5>
+                                <p>Withdraw cash safely</p>
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <a href="/Transfer" class="menu-item">
+                                <div class="menu-icon">💸</div>
+                                <h5>Transfer Money</h5>
+                                <p>Send to other accounts</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <a href="/Logout" class="menu-item logout">
+                                <div class="menu-icon">🚪</div>
+                                <h5>Logout</h5>
+                                <p>End your session safely</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Account Info -->
+                    <div class="account-info">
+                        <h6>Account Information</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p>
+                                    <strong>Account Number:</strong><br>
+                                    <code>@Model.AccountNumber</code>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <strong>Account Holder:</strong><br>
+                                    @Model.UserName
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

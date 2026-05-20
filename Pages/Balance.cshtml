@@ -1,0 +1,132 @@
+@page
+@model BalanceModel
+@{
+    ViewData["Title"] = "Check Balance - CashNet";
+}
+
+<style>
+    .atm-container {
+        min-height: 100vh;
+        background-color: #f9fafb;
+    }
+
+    .atm-header {
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .atm-header a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .atm-header a:hover {
+        color: #3b82f6;
+    }
+
+    .atm-content {
+        padding: 3rem 2rem;
+    }
+
+    .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .balance-section h2 {
+        color: #1f2937;
+        font-weight: 700;
+        margin-bottom: 2rem;
+    }
+
+    .balance-display {
+        padding: 2rem;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        border: 2px solid #2563eb;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .balance-display .amount {
+        color: #2563eb;
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .account-details {
+        background-color: #f0f9ff;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid #bfdbfe;
+        margin-bottom: 2rem;
+    }
+
+    .account-details p {
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .account-details h6 {
+        color: #1f2937;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+        background: #2563eb;
+        border: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background: #3b82f6;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+</style>
+
+<div class="atm-container">
+    <div class="atm-header py-3">
+        <div class="container">
+            <a href="/Dashboard">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="atm-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h2 class="text-center mb-4">💰 Your Balance</h2>
+                            
+                            <div class="balance-display">
+                                <p class="amount text-center">@Model.Balance.ToString("C2")</p>
+                            </div>
+
+                            <div class="account-details">
+                                <p>Account Number</p>
+                                <h6>@Model.AccountNumber</h6>
+                                
+                                <p>Account Holder</p>
+                                <h6 class="mb-0">@Model.UserName</h6>
+                            </div>
+
+                            <a href="/Dashboard" class="btn btn-primary btn-lg w-100">
+                                ← Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

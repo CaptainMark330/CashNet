@@ -1,0 +1,196 @@
+@page
+@model CreateAccountModel
+@{
+    ViewData["Title"] = "Create Account - CashNet";
+}
+
+<style>
+    .create-account-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        padding: 20px;
+    }
+
+    .account-form-wrapper {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .account-form-box {
+        background: white;
+        border-radius: 0.5rem;
+        padding: 2.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 20px rgba(37, 99, 235, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+    .form-header h1 {
+        color: #2563eb;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+        color: #6b7280;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        color: #374151;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        padding: 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-text {
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    .btn-create {
+        background: #2563eb;
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .btn-create:hover {
+        background: #3b82f6;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .form-footer {
+        margin-top: 1.5rem;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 1.5rem;
+        text-align: center;
+    }
+
+    .form-footer a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .form-footer a:hover {
+        color: #3b82f6;
+    }
+
+    .info-box {
+        background-color: #ecfdf5;
+        border-left: 4px solid #10b981;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        margin-top: 1.5rem;
+        color: #065f46;
+        font-size: 0.875rem;
+    }
+
+    .info-box p {
+        margin-bottom: 0.25rem;
+    }
+</style>
+
+<div class="create-account-container">
+    <div class="account-form-wrapper">
+        <div class="account-form-box">
+            <div class="form-header text-center">
+                <h1>✨ Create Account</h1>
+                <p>Join CashNet Today</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>❌ Error</strong>
+                    <p class="mb-0">@Model.ErrorMessage</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>✅ Account Created!</strong>
+                    <p class="mb-0">@Model.SuccessMessage</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label for="accountNumber" class="form-label">Account Number</label>
+                    <input type="text" 
+                           class="form-control form-control-lg" 
+                           id="accountNumber" 
+                           name="accountNumber" 
+                           placeholder="e.g., 2001"
+                           required
+                           asp-for="AccountNumber">
+                    <small class="form-text">Must be unique (e.g., 4-5 digits)</small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" 
+                           class="form-control form-control-lg" 
+                           id="name" 
+                           name="name" 
+                           placeholder="Your full name"
+                           required
+                           asp-for="Name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="pin" class="form-label">PIN (4 Digits)</label>
+                    <input type="password" 
+                           class="form-control form-control-lg" 
+                           id="pin" 
+                           name="pin" 
+                           placeholder="e.g., 5678"
+                           required
+                           maxlength="4"
+                           asp-for="Pin">
+                    <small class="form-text">Enter a 4-digit PIN for security</small>
+                </div>
+
+                <button type="submit" class="btn btn-create btn-lg mb-3">
+                    ✨ Create My Account
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <p class="mb-0">
+                    Already have an account? 
+                    <a href="/Login">Login here</a>
+                </p>
+            </div>
+
+            <div class="info-box">
+                <p><strong>💡 Starting Balance:</strong> $1,000</p>
+                <p class="mb-0"><strong>🔒 Secure:</strong> Your PIN is encrypted and protected</p>
+            </div>
+        </div>
+    </div>
+</div>
